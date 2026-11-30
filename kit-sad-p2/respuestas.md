@@ -35,13 +35,24 @@ el cortafuegos los contabiliza mediante counter y los descarte con drop denegand
 En el firewall (`./lab.sh fw`): `tcpdump -ni wan host 198.51.100.62 -c 6`. Mientras, en otra terminal, el comercial
 (`./lab.sh comercial`) hace `curl http://172.16.10.20:8080`. Pega lo que sale en el firewall:
 
-```text
-(pega aquí la salida de tcpdump)
-```
+root@fw:/# tcpdump -ni wan host 198.51.100.62 -c 6
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on wan, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+12:14:12.124561 IP 198.51.100.62.60220 > 198.51.100.254.51820: UDP, length 32
+12:14:12.681237 IP 198.51.100.62.60220 > 198.51.100.254.51820: UDP, length 96
+12:14:12.681392 IP 198.51.100.254.51820 > 198.51.100.62.60220: UDP, length 96
+12:14:12.681565 IP 198.51.100.62.60220 > 198.51.100.254.51820: UDP, length 96
+12:14:12.681568 IP 198.51.100.62.60220 > 198.51.100.254.51820: UDP, length 176
+12:14:12.681655 IP 198.51.100.254.51820 > 198.51.100.62.60220: UDP, length 96
+6 packets captured
+11 packets received by filter
+0 packets dropped by kernel
+
 
 En dos líneas: ¿qué se ve por la calle y qué NO se ve?
 
->
+Lo que se puede observar es el tráfico cifrado entre la direccion IP del comercial (192.51.100.62) y la del firewall(192.51.100.254), mediante el puerto UDP 51820.
+No existe contenido de peticiones HTTP al ERP, ni direcciones internas ya encapsuladas y cifradas. 
 
 ## Bloque C · Para la defensa (C4)
 
