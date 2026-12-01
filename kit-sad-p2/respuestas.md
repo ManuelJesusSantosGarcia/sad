@@ -59,7 +59,7 @@ No existe contenido de peticiones HTTP al ERP, ni direcciones internas ya encaps
 Del **mismo ataque** (la inyección a la web): ¿qué ve el vigilante de la red (el IDS) y qué ve el portero de la web? ¿Por
 qué hacen falta los dos?
 
-> El vigilante de la red (IDS) detecta la inyeccion sql y genera una alerta. El portero de la web (WAF) analiza la peticion HTTP y bloquea el ataque antes de llegar a la aplicacion web.Ambos son necesarios para proporcionar detección y prevención.
+> El vigilante de la red (IDS) detecta la inyeccion sql y genera una alerta. El portero de la web (WAF) analiza la petición HTTP y bloquea el ataque antes de llegar a la aplicación web.Ambos son necesarios para proporcionar detección y prevención.
 
 ## Bloque D · La nota del servidor (D0 y D4)
 
