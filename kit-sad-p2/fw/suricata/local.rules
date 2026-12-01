@@ -20,4 +20,4 @@ alert icmp any any -> 198.51.100.254 any (msg:"LAB ping a la bodega desde la cal
 #         Pistas: alert tcp … -> 198.51.100.254 22 (…; flags:S;
 #                 threshold: type threshold, track by_src, count 10, seconds 60)   sid:1000002
 
-alert tcp any any -> 198.51.100.254 22 (msg:"LAB Fuerza Bruta SSH"; flags:S; threshold: type threshold, track by_src, count 10, seconds 60;sid: 1000002; rev:1;)
+alert tcp any any -> 198.51.100.254 22 (msg:"LAB fuerza bruta SSH"; flags:S; threshold: type threshold, track by_src, count 10, seconds 60;sid: 1000002; rev:1;)
