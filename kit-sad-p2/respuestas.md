@@ -59,14 +59,16 @@ No existe contenido de peticiones HTTP al ERP, ni direcciones internas ya encaps
 Del **mismo ataque** (la inyección a la web): ¿qué ve el vigilante de la red (el IDS) y qué ve el portero de la web? ¿Por
 qué hacen falta los dos?
 
-> El vigilante de la red (IDS) detecta la inyeccion sql y genera una alerta. El portero de la web (WAF) analiza la petición HTTP y bloquea el ataque antes de llegar a la aplicación web.Ambos son necesarios para proporcionar detección y prevención.
+Suricata analiza tráfico de red y genera alertas al detectar ataques.El WAF analiza la petición web, sus parámetros y su contenido. Si detecta una inyección sql, bloquea la petición devolviendo 403.
+Ambos son necesarios porque detectan amenazas y protegen la aplicación web bloqueando ataques.
 
 ## Bloque D · La nota del servidor (D0 y D4)
 
 Nota del análisis **antes** de bastionar (D0):
 
->
+Hardening index: 56/100 antes del bastionado.
 
 Nota **después** (D4). ¿Por qué no llega a 100? ¿Significa que el servidor sigue inseguro? Comenta un aviso que siga saliendo.
 
->
+Hardening index: 61/100.
+No llega a 100 porque todavía existen recomendaciones de seguridad pendientes.Esto no significa necesariamente que el servidor sea inseguro, sino que su bastionado es mejorable.El aviso HTTP-6710 recomienda habilitar HTTPS en Nginx para cifrar las comunicaciones entre cliente y servidor.
